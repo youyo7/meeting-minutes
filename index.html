@@ -5,6 +5,7 @@ input,button{width:100%;font:inherit;padding:10px 12px;border-radius:7px;box-siz
 #m{color:#b42318;font-size:14px;min-height:20px;margin-top:10px}</style></head><body>
 <form class="box" id="f"><h1>회의록</h1><p>비밀번호를 입력하세요.</p><input id="p" type="password" autocomplete="off" autofocus><button id="b">열기</button><div id="m"></div></form>
 <script>
+if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https://'+location.host+location.pathname+location.hash);
 const IT=600000,f=document.getElementById('f'),p=document.getElementById('p'),m=document.getElementById('m'),b=document.getElementById('b');
 let buf=null;const load=fetch('data.bin').then(r=>r.arrayBuffer()).then(a=>buf=a);
 async function open_(pw){m.textContent='여는 중입니다...';b.disabled=true;
