@@ -88,17 +88,19 @@ async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt
 async function get(f){const r=await fetch(f);if(!r.ok)throw new Error('net');return dec(await r.arrayBuffer())}
 const js=async f=>JSON.parse(new TextDecoder().decode(await get(f)));
 async function open_(raw){KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);IX=await js('p/index.bin')}
-async function unlock(pw){const p=pw.toLowerCase().replace(/[^a-z0-9]/g,'');const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
- const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('v2yDdcg3nTPRd59kTCmP0A=='),iterations:600000},k,256);await open_(raw);
+const LS='planKey';let LK=(location.hash.split('.')[1]||'').replace(/[^a-z0-9]/g,'');try{if(LK)localStorage.setItem(LS,LK);else LK=localStorage.getItem(LS)||''}catch(e){}
+const HS=n=>'#'+(n||0)+'.'+LK;
+async function unlock(pw){if(!LK)throw new Error('key');const p=pw.toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+LK;const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+ const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('vaVtqyQ+GlzkMNPR0XpE+w=='),iterations:600000},k,256);await open_(raw);
  try{sessionStorage.setItem('mk',btoa(String.fromCharCode(...new Uint8Array(raw))))}catch(e){}}
 function enter(){$('lock').hidden=true;$('app').hidden=false;route()}
 $('lock').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='확인하고 있습니다.';
- try{await unlock($('pw').value);$('msg').textContent='';enter()}catch(x){$('msg').textContent=x.message==='net'?'자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.':'비밀번호가 맞지 않습니다. 다시 입력해 주세요.'}$('go').disabled=false};
+ try{await unlock($('pw').value);$('msg').textContent='';enter()}catch(x){$('msg').textContent=x.message==='key'?'주소가 일부만 열렸습니다. 받으신 링크 전체를 눌러 다시 열어 주세요.':x.message==='net'?'자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.':'비밀번호가 맞지 않습니다. 다시 입력해 주세요.'}$('go').disabled=false};
 (async()=>{let r=null;try{r=sessionStorage.getItem('mk')}catch(e){}if(r){try{await open_(b64(r));enter()}catch(e){}}})();
-function nav(){const n=$('nav');n.innerHTML='';const add=(t,h,on)=>{const b=document.createElement('button');b.textContent=t;if(on)b.className='on';b.onclick=()=>{location.hash=h};n.appendChild(b)};
- add('처음 화면','',!cur);IX.co.forEach((c,i)=>add((i+1)+'. '+c.name,'#'+(i+1),cur===i+1))}
+function nav(){const n=$('nav');n.innerHTML='';const add=(t,h,on)=>{const b=document.createElement('button');b.textContent=t;if(on)b.className='on';b.onclick=()=>{location.hash=HS(h)};n.appendChild(b)};
+ add('처음 화면','',!cur);IX.co.forEach((c,i)=>add((i+1)+'. '+c.name,i+1,cur===i+1))}
 addEventListener('hashchange',()=>{if(IX)route()});
-function route(){const n=+location.hash.slice(1)||0;cur=n>=1&&n<=IX.co.length?n:0;tok++;au.pause();stopAt=null;nav();scrollTo(0,0);cur?co(cur):home()}
+function route(){const n=parseInt(location.hash.slice(1))||0;cur=n>=1&&n<=IX.co.length?n:0;tok++;au.pause();stopAt=null;nav();scrollTo(0,0);cur?co(cur):home()}
 const CL=s=>s==='?'?'#888':'var(--'+SC[s]+')',nm=s=>s==='?'?'불명':D.sp[s],chip=s=>'<span class="chip" style="--c:'+CL(s)+'">'+esc(nm(s))+'</span>';
 const tbtn=p=>'<button data-t="'+p.t+'" data-e="'+p.e+'">▶ '+fmt(p.t)+'</button>';
 function home(){$('ttl').textContent=IX.title;$('pl').hidden=true;document.title='회의록';
@@ -126,7 +128,7 @@ function bar(){$('fb').innerHTML=['ALL',...Object.keys(D.sp).sort()].map(s=>'<bu
 function rows(){let n=0;$('tb').innerHTML=D.lines.map((L,k)=>{if(filt!=='ALL'&&String(L.s)!==filt)return'';if(qs&&!L.x.includes(qs))return'';n++;let x=esc(L.x);if(qs)x=x.split(esc(qs)).join('<mark>'+esc(qs)+'</mark>');
  return'<tr class="row" data-k="'+k+'"><td class="n">'+(k+1)+'</td><td class="t">'+fmt(L.t)+'</td><td class="s">'+chip(L.s)+'</td><td class="x">'+x+'</td></tr>'}).join('');$('cnt').textContent=n+'건'}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const d=b.dataset;
-  if(d.go){const at=d.at;const go=()=>{if(at)setTimeout(()=>jump(+at,+d.to),0)};location.hash='#'+d.go;if(at){const w=setInterval(()=>{if(cur==d.go&&$('tb')&&ready){clearInterval(w);jump(+at,+d.to)}},120);setTimeout(()=>clearInterval(w),20000)}}
+  if(d.go){const at=d.at;const go=()=>{if(at)setTimeout(()=>jump(+at,+d.to),0)};location.hash=HS(d.go);if(at){const w=setInterval(()=>{if(cur==d.go&&$('tb')&&ready){clearInterval(w);jump(+at,+d.to)}},120);setTimeout(()=>clearInterval(w),20000)}}
   else if(d.f){filt=d.f;bar();rows()}else if(d.t)play(+d.t,+d.e)}
  else{const r=e.target.closest('tr.row');if(r&&!String(getSelection())){const L=D.lines[r.dataset.k];play(L.t,L.e,r)}}});
 function jump(a,b){let k=0;D.lines.forEach((L,i)=>{if(L.t<=a+.5)k=i});const r=$('tb').querySelector('[data-k="'+k+'"]');if(r)r.scrollIntoView({block:'center'});play(a,b,r)}
