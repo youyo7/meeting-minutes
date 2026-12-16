@@ -63,6 +63,12 @@ h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .cb b{display:block;font-size:18px}.cb .w{color:var(--mut);font-size:13px;margin:2px 0 8px;display:block}.cb ol,.kp ol{margin:0;padding-left:20px}.cb li{margin:3px 0}
 .cb:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 .kp{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px;font-weight:600}
+.sm{background:var(--card);border:2px solid var(--c);border-radius:10px;padding:14px 16px 16px;margin-bottom:12px}
+.smh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}.smh b{font-size:17px}
+.sm h3{font-size:15.5px;margin:18px 0 6px;color:var(--c)}.cp{font-size:14px;font-weight:700;padding:7px 14px;background:var(--ink);color:#fff;border-color:var(--ink)}.cp:hover{background:#3a4048}
+.smt{table-layout:fixed}.smt td{padding:6px 9px}.smt td.lb{font-weight:700;text-align:center}.smt td.src{text-align:left}.smt td.src button{margin:0 4px 0 0}
+.pg{display:inline-block;font-size:12px;color:#444;background:#efede6;border-radius:5px;padding:2px 7px;white-space:nowrap}
+td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sm .kl{margin:0;padding-left:20px;font-weight:600}.sm .kl li{margin:3px 0}
 .nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.nav button{margin:0}
 .ld{font-size:13px;color:var(--mut);margin:0 0 4px}
 .vt{font-weight:700;white-space:nowrap}.v0{color:#0f7a4f}.v1{color:#b42318}
@@ -70,7 +76,8 @@ h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 #q{font:inherit;font-size:14px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;min-width:190px}
 mark{background:#ffe58a}td.x{font-size:14.5px}
 [hidden]{display:none!important}
-@media (max-width:720px){#lock{margin-top:8vh}.co{grid-template-columns:1fr}#tb td.x{grid-column:1/4}
+@media (max-width:720px){.sm{padding:12px 10px}.smt,.smt tbody{display:block}.smt colgroup,.smt thead{display:none}.smt tr{display:grid;grid-template-columns:26px 1fr;column-gap:6px;row-gap:3px;padding:8px 6px;border-bottom:1px solid var(--line)}.smt td{display:block;border:0;padding:0;grid-column:2}.smt td.n{grid-column:1;grid-row:1/4;text-align:left}.smt td.lb{text-align:left}
+.nt{font-size:13px}.nt td,.nt th{padding:6px 5px}.nt .hm{display:none}.nt td.r{white-space:normal}#lock{margin-top:8vh}.co{grid-template-columns:1fr}#tb td.x{grid-column:1/4}
 .st,.st tbody{display:block}.st thead{display:none}.st tr{display:block;padding:9px 10px;border-bottom:1px solid var(--line)}.st td{display:block;border:0;padding:1px 0;text-align:left;white-space:normal}
 .st td[data-h]:before{content:attr(data-h)": ";color:var(--mut);font-weight:400;font-size:13px}}
 </style></head><body>
@@ -91,7 +98,7 @@ async function open_(raw){KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',
 const LS='planKey';let LK=(location.hash.split('.')[1]||'').replace(/[^a-z0-9]/g,'');try{if(LK)localStorage.setItem(LS,LK);else LK=localStorage.getItem(LS)||''}catch(e){}
 const HS=n=>'#'+(n||0)+'.'+LK;
 async function unlock(pw){if(!LK)throw new Error('key');const p=pw.toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+LK;const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
- const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('vaVtqyQ+GlzkMNPR0XpE+w=='),iterations:600000},k,256);await open_(raw);
+ const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('fqmZPm+r7TD/VPCF54fIUw=='),iterations:600000},k,256);await open_(raw);
  try{sessionStorage.setItem('mk',btoa(String.fromCharCode(...new Uint8Array(raw))))}catch(e){}}
 function enter(){$('lock').hidden=true;$('app').hidden=false;route()}
 $('lock').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='확인하고 있습니다.';
@@ -104,7 +111,10 @@ function route(){const n=parseInt(location.hash.slice(1))||0;cur=n>=1&&n<=IX.co.
 const CL=s=>s==='?'?'#888':'var(--'+SC[s]+')',nm=s=>s==='?'?'불명':D.sp[s],chip=s=>'<span class="chip" style="--c:'+CL(s)+'">'+esc(nm(s))+'</span>';
 const tbtn=p=>'<button data-t="'+p.t+'" data-e="'+p.e+'">▶ '+fmt(p.t)+'</button>';
 function home(){$('ttl').textContent=IX.title;$('pl').hidden=true;document.title='회의록';
- $('m').innerHTML='<div class="meta"><table><tr><td>일자</td><td>'+esc(IX.date)+'</td></tr><tr><td>회의</td><td>'+esc(IX.sub)+'</td></tr></table></div><h2>1. 계열사별 회의록</h2><div class="co">'+IX.co.map((c,i)=>'<button class="cb" style="--c:'+CO[i]+'" data-go="'+(i+1)+'"><b>'+(i+1)+'. '+esc(c.name)+'</b><span class="w">'+esc(c.start)+' 시작, '+esc(c.dur)+'</span><ol>'+c.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ol></button>').join('')+'</div><h2>2. 전체 지시·할 일</h2><p class="warn">담당과 기한은 회의에서 언급된 것만 적었습니다. 시간을 누르면 해당 회의록의 그 발언으로 이동합니다.</p><table class="st"><thead><tr><th>No</th><th>계열사</th><th>내용</th><th>담당</th><th>기한</th><th>근거</th></tr></thead><tbody>'+IX.todo.map((t,i)=>'<tr><td class="n">'+(i+1)+'</td><td class="c" data-h="계열사">'+esc(IX.co[t.c-1].name)+'</td><td>'+esc(t.x)+'</td><td class="c" data-h="담당">'+esc(t.w)+'</td><td class="c" data-h="기한">'+esc(t.d)+'</td><td class="t"><button data-go="'+t.c+'" data-at="'+t.t+'" data-to="'+t.e+'">▶ '+fmt(t.t)+'</button></td></tr>').join('')+'</tbody></table>'}
+ $('m').innerHTML='<div class="meta"><table><tr><td>일자</td><td>'+esc(IX.date)+'</td></tr><tr><td>회의</td><td>'+esc(IX.sub)+'</td></tr></table></div><h2>1. 계열사별 회의록</h2><div class="co">'+IX.co.map((c,i)=>'<button class="cb" style="--c:'+CO[i]+'" data-go="'+(i+1)+'"><b>'+(i+1)+'. '+esc(c.name)+'</b><span class="w">'+esc(c.start)+' 시작, '+esc(c.dur)+'</span><ol>'+c.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ol></button>').join('')+'</div><h2>2. 계열사 공통 지시</h2><p class="warn">회장님이 두 곳 이상에서 반복해 말씀하신 내용입니다. 누르면 그 발언으로 이동합니다.</p><table class="smt"><colgroup><col style="width:44px"><col><col style="width:440px"></colgroup><thead><tr><th>No</th><th>내용</th><th>말씀하신 회의</th></tr></thead><tbody>'+IX.com.map((c,i)=>'<tr><td class="n">'+(i+1)+'</td><td><b>'+esc(c.x)+'</b></td><td class="src">'+c.r.map(q=>'<button style="margin:2px 4px 2px 0" data-go="'+q.c+'" data-at="'+q.t+'" data-to="'+q.e+'">▶ '+esc(IX.co[q.c-1].name)+'</button>').join('')+'</td></tr>').join('')+'</tbody></table>'
+ +'<h2>3. 계열사별 핵심 숫자 (사업계획서)</h2><table class="nt"><thead><tr><th class="hm">No</th><th>계열사</th><th>26년 매출</th><th>27년 매출</th><th>26년 영업이익</th><th>27년 영업이익</th><th class="hm">쪽</th></tr></thead><tbody>'+IX.cmp.map((r,i)=>'<tr><td class="n hm">'+(i+1)+'</td><td>'+esc(IX.co[i].name)+'</td>'+r.slice(0,4).map(v=>'<td class="r">'+esc(v)+'</td>').join('')+'<td class="c hm">'+esc(r[4])+'</td></tr>').join('')+'</tbody></table><p class="warn">'+esc(IX.cmpnote)+'</p>'
+ +'<h2>4. 계열사 간 계획 기준이 다른 부분</h2><table class="st"><thead><tr><th>No</th><th>항목</th><th>기준</th><th>근거</th></tr></thead><tbody>'+IX.gap.map((g,i)=>'<tr><td class="n">'+(i+1)+'</td><td><b>'+esc(g[0])+'</b></td><td>'+esc(g[1])+'</td><td data-h="근거">'+esc(g[2])+'</td></tr>').join('')+'</tbody></table>'
+ +'<h2>5. 전체 지시·할 일</h2><p class="warn">담당과 기한은 회의에서 언급된 것만 적었습니다. 시간을 누르면 해당 회의록의 그 발언으로 이동합니다.</p><table class="st"><thead><tr><th>No</th><th>계열사</th><th>내용</th><th>담당</th><th>기한</th><th>근거</th></tr></thead><tbody>'+IX.todo.map((t,i)=>'<tr><td class="n">'+(i+1)+'</td><td class="c" data-h="계열사">'+esc(IX.co[t.c-1].name)+'</td><td>'+esc(t.x)+'</td><td class="c" data-h="담당">'+esc(t.w)+'</td><td class="c" data-h="기한">'+esc(t.d)+'</td><td class="t"><button data-go="'+t.c+'" data-at="'+t.t+'" data-to="'+t.e+'">▶ '+fmt(t.t)+'</button></td></tr>').join('')+'</tbody></table>'}
 async function co(n){const my=tok;$('ttl').textContent=n+'. '+IX.co[n-1].name+' 사업계획 회의록';document.title=IX.co[n-1].name+' 회의록';$('pl').hidden=false;$('m').innerHTML='<p>불러오는 중입니다.</p>';
  try{D=cache[n]&&cache[n].d||await js('p/d'+n+'.bin')}catch(e){if(my===tok)$('m').innerHTML='<p>자료를 불러오지 못했습니다. 새로고침해 주세요.</p>';return}
  if(my!==tok)return;cache[n]=cache[n]||{};cache[n].d=D;filt='ALL';qs='';page();audio(n,my)}
@@ -115,8 +125,20 @@ function audio(n,my){au.removeAttribute('src');const c=cache[n];$('ld').textCont
 async function play(a,b,tr){const my=tok;if(row)row.classList.remove('play');row=tr||null;if(row)row.classList.add('play');if(!await ready||my!==tok)return;stopAt=null;au.currentTime=Math.max(0,a-.3);stopAt=b;au.play().catch(()=>{$('ld').textContent='재생 버튼을 한 번 눌러 주세요.'})}
 au.addEventListener('timeupdate',()=>{if(stopAt!==null&&au.currentTime>=stopAt){stopAt=null;au.pause()}});
 let filt='ALL',qs='';
+const src=o=>(o.t?tbtn(o.t):'')+(o.p?'<span class="pg">계획서 '+o.p+'쪽</span>':'');
+const CG='<colgroup><col style="width:44px"><col style="width:118px"><col><col style="width:196px"></colgroup>';
+function sumHtml(n){const s=D.sm;return'<div class="sm" style="--c:'+CO[n-1]+'"><div class="smh"><b>한눈에 보는 요약</b><button class="cp" data-cp="1">요약 전체 복사</button></div>'+(s.by?'<p class="warn">'+esc(s.by)+'</p>':'')
+ +'<h3>1. 핵심</h3><ol class="kl">'+D.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ol>'
+ +'<h3>2. 핵심 숫자 (사업계획서)</h3><table class="nt"><thead><tr><th class="hm">No</th><th>항목</th><th>26년 예상</th><th>27년 계획</th><th>증감</th><th class="hm">쪽</th></tr></thead><tbody>'+s.nums.map((r,i)=>'<tr><td class="n hm">'+(i+1)+'</td><td>'+esc(r[0])+'</td><td class="r">'+esc(r[1])+'</td><td class="r"><b>'+esc(r[2])+'</b></td><td class="r">'+esc(r[3])+'</td><td class="c hm">'+r[4]+'쪽</td></tr>').join('')+'</tbody></table><p class="warn">'+esc(s.note)+'</p>'
+ +s.secs.map((c,k)=>'<h3>'+(k+3)+'. '+esc(c.t)+'</h3><table class="smt">'+CG+'<thead><tr><th>No</th><th>구분</th><th>내용</th><th>근거</th></tr></thead><tbody>'+c.i.map((o,i)=>'<tr><td class="n">'+(i+1)+'</td><td class="lb">'+esc(o.l)+'</td><td>'+esc(o.x)+'</td><td class="src">'+src(o)+'</td></tr>').join('')+'</tbody></table>').join('')
+ +'<h3>'+(s.secs.length+3)+'. 지시사항</h3><table class="smt"><colgroup><col style="width:44px"><col><col style="width:110px"></colgroup><thead><tr><th>No</th><th>내용</th><th>근거</th></tr></thead><tbody>'+s.dirs.map((o,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+esc(o.x)+'</td><td class="src">'+tbtn(o.t)+'</td></tr>').join('')+'</tbody></table></div>'}
+function sumText(n){const s=D.sm,o=[IX.co[n-1].name+' 2027년 사업계획 회의 요약','일시: '+IX.date+(/전무/.test(D.sp[0]||'')?' | 발표: '+D.sp[0]:''),'','1. 핵심'];D.key.forEach((k,i)=>o.push('  '+(i+1)+') '+k));
+ o.push('','2. 핵심 숫자 (26년 예상 → 27년 계획)');s.nums.forEach((r,i)=>o.push('  '+(i+1)+') '+r[0]+': '+r[1]+' → '+r[2]+', 증감 '+r[3]));o.push('  * '+s.note);
+ s.secs.forEach((c,k)=>{o.push('',(k+3)+'. '+c.t);c.i.forEach((x,i)=>o.push('  '+(i+1)+') '+x.l+': '+x.x))});o.push('',(s.secs.length+3)+'. 지시사항');s.dirs.forEach((x,i)=>o.push('  '+(i+1)+') '+x.x));return o.join('\n')}
+async function copy(b){const x=sumText(cur),old='요약 전체 복사';let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch(e){const a=document.createElement('textarea');a.value=x;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'복사했습니다':'복사하지 못했습니다';setTimeout(()=>{b.textContent=old},1800)}
 function page(){const S=Object.keys(D.sp).sort();
- $('m').innerHTML='<div class="meta"><table><tr><td>일자</td><td>'+esc(IX.date)+'</td></tr><tr><td>시간</td><td>'+esc(D.start)+' 시작 (녹음 파일 기록 기준), 녹음 길이 '+esc(D.dur)+'</td></tr><tr><td>대조 자료</td><td>'+esc(D.plan)+'</td></tr></table></div><div class="kp"><ol>'+D.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ol></div>'
+ $('m').innerHTML='<div class="meta"><table><tr><td>일자</td><td>'+esc(IX.date)+'</td></tr><tr><td>시간</td><td>'+esc(D.start)+' 시작 (녹음 파일 기록 기준), 녹음 길이 '+esc(D.dur)+'</td></tr><tr><td>대조 자료</td><td>'+esc(D.plan)+'</td></tr></table></div>'+sumHtml(cur)
  +'<h2>1. 주요 안건 정리</h2><p class="warn">자동 받아쓰기와 목소리 자동 구분을 바탕으로 정리했습니다. 숫자와 발언자는 시간 버튼을 눌러 녹음으로 확인해 주세요.</p>'
  +D.ag.map((a,k)=>'<div class="ag"><h3>'+(k+1)+') '+esc(a.t)+'</h3><div class="res">결론: '+esc(a.r)+'</div><table class="agt"><colgroup><col style="width:46px"><col><col style="width:96px"><col style="width:150px"></colgroup><thead><tr><th>No</th><th>내용</th><th>시간</th><th>발언자</th></tr></thead><tbody>'+a.p.map((p,j)=>'<tr><td class="n">'+(j+1)+'</td><td>'+esc(p.x)+'</td><td class="t">'+tbtn(p)+'</td><td class="sv">'+chip(p.s)+'</td></tr>').join('')+'</tbody></table></div>').join('')
  +'<h2>2. 지시·할 일</h2><p class="warn">담당과 기한은 회의에서 언급된 것만 적었습니다.</p><table class="st"><thead><tr><th>No</th><th>내용</th><th>담당</th><th>기한</th><th>근거</th></tr></thead><tbody>'+D.todo.map((t,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+esc(t.x)+'</td><td class="c" data-h="담당">'+esc(t.w)+'</td><td class="c" data-h="기한">'+esc(t.d)+'</td><td class="t">'+tbtn(t)+'</td></tr>').join('')+'</tbody></table>'
@@ -129,7 +151,7 @@ function rows(){let n=0;$('tb').innerHTML=D.lines.map((L,k)=>{if(filt!=='ALL'&&S
  return'<tr class="row" data-k="'+k+'"><td class="n">'+(k+1)+'</td><td class="t">'+fmt(L.t)+'</td><td class="s">'+chip(L.s)+'</td><td class="x">'+x+'</td></tr>'}).join('');$('cnt').textContent=n+'건'}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const d=b.dataset;
   if(d.go){const at=d.at;const go=()=>{if(at)setTimeout(()=>jump(+at,+d.to),0)};location.hash=HS(d.go);if(at){const w=setInterval(()=>{if(cur==d.go&&$('tb')&&ready){clearInterval(w);jump(+at,+d.to)}},120);setTimeout(()=>clearInterval(w),20000)}}
-  else if(d.f){filt=d.f;bar();rows()}else if(d.t)play(+d.t,+d.e)}
+  else if(d.cp)copy(b);else if(d.f){filt=d.f;bar();rows()}else if(d.t)play(+d.t,+d.e)}
  else{const r=e.target.closest('tr.row');if(r&&!String(getSelection())){const L=D.lines[r.dataset.k];play(L.t,L.e,r)}}});
 function jump(a,b){let k=0;D.lines.forEach((L,i)=>{if(L.t<=a+.5)k=i});const r=$('tb').querySelector('[data-k="'+k+'"]');if(r)r.scrollIntoView({block:'center'});play(a,b,r)}
 </script></body></html>
