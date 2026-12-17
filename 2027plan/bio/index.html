@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>회의 요약</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#6b7280;--line:#e3e1da;--A:#2563eb;--B:#d9480f;--C:#0f8a5f;--D:#8b3fc7;--E:#b8860b;--F:#b4236b;--G:#0e7490;--H:#4d7c0f;--I:#6b4f3a;--Q:#777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px}
+h1{font-size:18px;margin:0 0 6px}.note{color:#b42318;font-weight:700;font-size:13px;margin:0 0 8px}
+audio{width:100%;height:36px}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 80px}
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:10px 12px}
+.card b{font-size:16px;color:var(--c)}.card small{color:var(--mut)}
+.card input{width:100%;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 9px;cursor:pointer;margin:2px 2px 0 0}
+button:hover{background:#f0efe9}button.on{background:var(--ink);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th{text-align:center;background:#efede6;font-size:13px;padding:7px;border-bottom:1px solid var(--line)}
+td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,td.t{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums;text-align:center}
+td.s{white-space:nowrap;text-align:center}
+.chip{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;margin:1px}
+td.o{color:#555;font-size:14px;width:38%}td.i{font-weight:600;width:34%}
+tr.row{cursor:pointer}tr.row:hover{background:#faf9f4}tr.play{background:#fff6d6!important}
+tr.no td.i{color:#aaa;font-weight:400}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:18px}
+.meta table{border:0;width:auto}.meta td{border:0;padding:3px 14px 3px 0}.meta td:first-child{color:var(--mut);white-space:nowrap}
+h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.ag{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+.ag h3{margin:0 0 6px;font-size:15.5px}.ag .res{background:#f3f7ff;border-left:4px solid #2563eb;padding:6px 10px;margin:6px 0 8px;font-weight:600}
+.ag ol{margin:0;padding-left:22px}.ag li{margin:3px 0}.ag li button{margin-left:6px;font-size:12px;padding:1px 7px}
+.warn{color:var(--mut);font-size:13px;margin:6px 0}
+.agt{table-layout:fixed;border:1px solid var(--line)}.agt td{padding:6px 9px}.agt td.sv{text-align:left;white-space:nowrap}.agt td.t button{margin:0}.agt tr:last-child td{border-bottom:0}
+
+@media (max-width:720px){
+ header{padding:10px 12px}h1{font-size:17px}.note{font-size:12px}
+ main{padding:12px 10px 60px}
+ .meta{padding:10px 12px}.meta td{padding:2px 10px 2px 0;font-size:14px}
+ .ag{padding:10px 10px}.ag h3{font-size:15px}.ag .res{font-size:14px}
+ .agt,.agt tbody,table#mainT,#tb{display:block;width:100%}
+ .agt colgroup,.agt thead,#mainT thead{display:none}
+ .agt tr{display:grid;grid-template-columns:26px auto 1fr;column-gap:8px;row-gap:6px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
+ .agt tr:last-child{border-bottom:0}
+ .agt td{display:block;border:0!important;padding:0!important}
+ .agt td.n{grid-row:1/3;align-self:start;text-align:left}
+ .agt td:nth-child(2){grid-column:2/4;font-size:14.5px}
+ .agt td.t{grid-column:2}.agt td.sv{grid-column:3;white-space:normal}
+ #tb tr{display:grid;grid-template-columns:auto auto 1fr;column-gap:8px;row-gap:4px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line)}
+ #tb td{display:block;border:0;padding:0;width:auto!important}
+ #tb td.n{font-size:12px}#tb td.t{font-size:13px}#tb td.s{text-align:left;white-space:normal}
+ #tb td.s br{display:none}
+ #tb td.o{grid-column:1/4;font-size:13px}#tb td.i{grid-column:1/4;font-size:14px}
+ .sp{grid-template-columns:1fr}
+ .bar{gap:4px}
+}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:5px;padding:1px 7px}.tX{background:#fdecea;color:#b42318}.tS{background:#eef0f3;color:#555}.tO{background:#fff4dc;color:#8a5a00}
+
+#lock{max-width:360px;margin:16vh auto 0;padding:28px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center}
+#lock h1{font-size:20px;margin-bottom:4px}#lock input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:16px 0 10px;text-align:center}
+#lock button{width:100%;font-size:15px;font-weight:700;padding:10px;background:var(--ink);color:#fff;border-color:var(--ink)}#lock button:disabled{opacity:.6}
+#msg{min-height:1.5em;color:#b42318;font-size:13.5px;margin:8px 0 0}.sub{color:var(--mut);font-size:13.5px;margin:0}
+.co{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.cb{display:flex;flex-direction:column;justify-content:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:14px 16px;margin:0;font-size:14px;line-height:1.5}
+.cb b{display:block;font-size:18px}.cb .w{color:var(--mut);font-size:13px;margin:2px 0 8px;display:block}.cb ol,.kp ol{margin:0;padding-left:20px}.cb li{margin:3px 0}
+.cb:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.kp{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px;font-weight:600}
+.sm{background:var(--card);border:2px solid var(--c);border-radius:10px;padding:14px 16px 16px;margin-bottom:12px}
+.smh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}.smh b{font-size:17px}
+.sm h3{font-size:15.5px;margin:18px 0 6px;color:var(--c)}.cp{font-size:14px;font-weight:700;padding:7px 14px;background:var(--ink);color:#fff;border-color:var(--ink)}.cp:hover{background:#3a4048}
+.smt{table-layout:fixed}.smt td{padding:6px 9px}.smt td.lb{font-weight:700;text-align:center}.smt td.src{text-align:left}.smt td.src button{margin:0 4px 0 0}
+.pg{display:inline-block;font-size:12px;color:#444;background:#efede6;border-radius:5px;padding:2px 7px;white-space:nowrap}
+td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sm .kl{margin:0;padding-left:20px;font-weight:600}.sm .kl li{margin:3px 0}
+.nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.nav button{margin:0}
+.ld{font-size:13px;color:var(--mut);margin:0 0 4px}
+.vt{font-weight:700;white-space:nowrap}.v0{color:#0f7a4f}.v1{color:#b42318}
+.tw{overflow-x:auto}td.l{text-align:left}td.c{text-align:center;white-space:nowrap}
+#q{font:inherit;font-size:14px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;min-width:190px}
+mark{background:#ffe58a}td.x{font-size:14.5px}
+[hidden]{display:none!important}
+@media (max-width:720px){.sm{padding:12px 10px}.smt,.smt tbody{display:block}.smt colgroup,.smt thead{display:none}.smt tr{display:grid;grid-template-columns:26px 1fr;column-gap:6px;row-gap:3px;padding:8px 6px;border-bottom:1px solid var(--line)}.smt td{display:block;border:0;padding:0;grid-column:2}.smt td.n{grid-column:1;grid-row:1/4;text-align:left}.smt td.lb{text-align:left}
+.nt{font-size:13px}.nt td,.nt th{padding:6px 5px}.nt .hm{display:none}.nt td.r{white-space:normal}#lock{margin-top:8vh}.co{grid-template-columns:1fr}#tb td.x{grid-column:1/4}
+.st,.st tbody{display:block}.st thead{display:none}.st tr{display:block;padding:9px 10px;border-bottom:1px solid var(--line)}.st td{display:block;border:0;padding:1px 0;text-align:left;white-space:normal}
+.st td[data-h]:before{content:attr(data-h)": ";color:var(--mut);font-weight:400;font-size:13px}}
+</style></head><body>
+<form id="lock"><h1>회의 요약</h1><p class="sub">비밀번호를 입력해 주세요.</p><input id="pw" type="password" inputmode="numeric" autocomplete="off" aria-label="비밀번호" autofocus><button id="go">열기</button><p id="msg" role="alert"></p></form>
+<main id="m" hidden></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let D=null,LK=location.hash.slice(1).replace(/[^a-z0-9]/g,'');const LS='2027plan_bio';try{if(LK)localStorage.setItem(LS,LK);else LK=localStorage.getItem(LS)||''}catch(e){}
+$('lock').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='확인하고 있습니다.';
+ try{if(!LK)throw new Error('key');const k=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.replace(/[^a-z0-9]/gi,'')+'|'+LK),'PBKDF2',false,['deriveKey']);
+ const K=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64('v3bbZNsxte+A2H+jyNvO6A=='),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);const u=b64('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');
+ D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},K,u.slice(12))));show()}catch(x){$('msg').textContent=x.message==='key'?'주소가 일부만 열렸습니다. 받으신 링크 전체를 눌러 다시 열어 주세요.':'비밀번호가 맞지 않습니다. 다시 입력해 주세요.'}$('go').disabled=false};
+const tb=(L,two)=>'<table class="smt"><colgroup><col style="width:44px">'+(two?'<col>':'<col style="width:118px"><col><col style="width:120px">')+'</colgroup><thead><tr><th>No</th>'+(two?'<th>내용</th>':'<th>구분</th><th>내용</th><th>근거</th>')+'</tr></thead><tbody>'+L.map((o,i)=>'<tr><td class="n">'+(i+1)+'</td>'+(two?'<td>'+esc(o)+'</td>':'<td class="lb">'+esc(o[0])+'</td><td>'+esc(o[1])+'</td><td class="src"><span class="pg">'+(o[2]?'계획서 '+o[2]+'쪽':'회의')+'</span></td>')+'</tr>').join('')+'</tbody></table>';
+function show(){document.title=D.name+' 회의 요약';$('lock').hidden=true;const m=$('m');m.hidden=false;
+ m.innerHTML='<h1 style="font-size:20px">'+esc(D.name)+' 2027년 사업계획 회의 요약</h1><p class="warn">'+esc(D.date)+'</p><div class="sm" style="--c:'+D.c+'"><div class="smh"><b>한눈에 보는 요약</b><button class="cp" id="cp">요약 전체 복사</button></div>'+(D.by?'<p class="warn">'+esc(D.by)+'</p>':'')
+ +'<h3>1. 핵심</h3><ol class="kl">'+D.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ol><h3>2. 핵심 숫자 (사업계획서)</h3><table class="nt"><thead><tr><th class="hm">No</th><th>항목</th><th>26년 예상</th><th>27년 계획</th><th>증감</th><th class="hm">쪽</th></tr></thead><tbody>'+D.nums.map((r,i)=>'<tr><td class="n hm">'+(i+1)+'</td><td>'+esc(r[0])+'</td><td class="r">'+esc(r[1])+'</td><td class="r"><b>'+esc(r[2])+'</b></td><td class="r">'+esc(r[3])+'</td><td class="c hm">'+r[4]+'쪽</td></tr>').join('')+'</tbody></table>'+(D.note?'<p class="warn">'+esc(D.note)+'</p>':'')
+ +D.secs.map((c,k)=>'<h3>'+(k+3)+'. '+esc(c[0])+'</h3>'+tb(c[1])).join('')+'<h3>'+(D.secs.length+3)+'. 지시사항</h3>'+tb(D.dirs,1)+'</div>';$('cp').onclick=copy}
+function txt(){const o=[D.name+' 2027년 사업계획 회의 요약','일시: '+D.date,'','1. 핵심'],a=(i,x)=>o.push('  '+(i+1)+') '+x);D.key.forEach((k,i)=>a(i,k));o.push('','2. 핵심 숫자 (26년 예상 → 27년 계획)');D.nums.forEach((r,i)=>a(i,r[0]+': '+r[1]+' → '+r[2]+', 증감 '+r[3]));if(D.note)o.push('  * '+D.note);
+ D.secs.forEach((c,k)=>{o.push('',(k+3)+'. '+c[0]);c[1].forEach((x,i)=>a(i,x[0]+': '+x[1]))});o.push('',(D.secs.length+3)+'. 지시사항');D.dirs.forEach((x,i)=>a(i,x));return o.join('\n')}
+async function copy(){const b=$('cp');let ok=false;try{await navigator.clipboard.writeText(txt());ok=true}catch(e){const a=document.createElement('textarea');a.value=txt();a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}b.textContent=ok?'복사했습니다':'복사하지 못했습니다';setTimeout(()=>{b.textContent='요약 전체 복사'},1800)}
+</script></body></html>
