@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>회의록</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#6b7280;--line:#e3e1da;--A:#2563eb;--B:#d9480f;--C:#0f8a5f;--D:#8b3fc7;--E:#b8860b;--Q:#888}
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#6b7280;--line:#e3e1da;--A:#2563eb;--B:#d9480f;--C:#0f8a5f;--D:#8b3fc7;--E:#b8860b;--F:#b4236b;--G:#0e7490;--H:#4d7c0f;--I:#6b4f3a;--Q:#777}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px}
 h1{font-size:18px;margin:0 0 6px}.note{color:#b42318;font-weight:700;font-size:13px;margin:0 0 8px}
@@ -86,7 +86,7 @@ mark{background:#ffe58a}td.x{font-size:14.5px}
 <header><h1 id="ttl"></h1><div class="nav" id="nav"></div><div id="pl" hidden><p class="note">시간 버튼이나 표의 행을 누르면 그 구간의 녹음이 재생됩니다.</p><p class="ld" id="ld"></p><audio id="au" controls></audio></div></header>
 <main id="m"></main></div>
 <script>
-const $=i=>document.getElementById(i),CO=['#2563eb','#d9480f','#0f8a5f','#8b3fc7','#b8860b'],SC=['A','B','C','D','E'];
+const $=i=>document.getElementById(i),CO=['#2563eb','#d9480f','#0f8a5f','#8b3fc7','#b8860b'],SC=['A','B','C','D','E','F','G','H','I','Q'];
 let KEY=null,IX=null,cur=null,stopAt=null,row=null,D=null,tok=0,ready=null;const cache={},au=$('au');
 const fmt=t=>{t=Math.floor(t);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -98,7 +98,7 @@ async function open_(raw){KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',
 const LS='planKey';let LK=(location.hash.split('.')[1]||'').replace(/[^a-z0-9]/g,'');try{if(LK)localStorage.setItem(LS,LK);else LK=localStorage.getItem(LS)||''}catch(e){}
 const HS=n=>'#'+(n||0)+'.'+LK;
 async function unlock(pw){if(!LK)throw new Error('key');const p=pw.toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+LK;const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
- const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('fqmZPm+r7TD/VPCF54fIUw=='),iterations:600000},k,256);await open_(raw);
+ const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('vzkZZjzEMs4dydAq86QY2w=='),iterations:600000},k,256);await open_(raw);
  try{sessionStorage.setItem('mk',btoa(String.fromCharCode(...new Uint8Array(raw))))}catch(e){}}
 function enter(){$('lock').hidden=true;$('app').hidden=false;route()}
 $('lock').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='확인하고 있습니다.';
@@ -108,7 +108,7 @@ function nav(){const n=$('nav');n.innerHTML='';const add=(t,h,on)=>{const b=docu
  add('처음 화면','',!cur);IX.co.forEach((c,i)=>add((i+1)+'. '+c.name,i+1,cur===i+1))}
 addEventListener('hashchange',()=>{if(IX)route()});
 function route(){const n=parseInt(location.hash.slice(1))||0;cur=n>=1&&n<=IX.co.length?n:0;tok++;au.pause();stopAt=null;nav();scrollTo(0,0);cur?co(cur):home()}
-const CL=s=>s==='?'?'#888':'var(--'+SC[s]+')',nm=s=>s==='?'?'불명':D.sp[s],chip=s=>'<span class="chip" style="--c:'+CL(s)+'">'+esc(nm(s))+'</span>';
+const CL=s=>s==='?'?'#888':'var(--'+SC[s]+')',nm=s=>s==='?'?'불명':(D.sp[s]||'기타'),chip=s=>'<span class="chip" style="--c:'+CL(s)+'">'+esc(nm(s))+'</span>';
 const tbtn=p=>'<button data-t="'+p.t+'" data-e="'+p.e+'">▶ '+fmt(p.t)+'</button>';
 function home(){$('ttl').textContent=IX.title;$('pl').hidden=true;document.title='회의록';
  $('m').innerHTML='<div class="meta"><table><tr><td>일자</td><td>'+esc(IX.date)+'</td></tr><tr><td>회의</td><td>'+esc(IX.sub)+'</td></tr></table></div><h2>1. 계열사별 회의록</h2><div class="co">'+IX.co.map((c,i)=>'<button class="cb" style="--c:'+CO[i]+'" data-go="'+(i+1)+'"><b>'+(i+1)+'. '+esc(c.name)+'</b><span class="w">'+esc(c.start)+' 시작, '+esc(c.dur)+'</span><ol>'+c.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ol></button>').join('')+'</div><h2>2. 계열사 공통 지시</h2><p class="warn">회장님이 두 곳 이상에서 반복해 말씀하신 내용입니다. 누르면 그 발언으로 이동합니다.</p><table class="smt"><colgroup><col style="width:44px"><col><col style="width:440px"></colgroup><thead><tr><th>No</th><th>내용</th><th>말씀하신 회의</th></tr></thead><tbody>'+IX.com.map((c,i)=>'<tr><td class="n">'+(i+1)+'</td><td><b>'+esc(c.x)+'</b></td><td class="src">'+c.r.map(q=>'<button style="margin:2px 4px 2px 0" data-go="'+q.c+'" data-at="'+q.t+'" data-to="'+q.e+'">▶ '+esc(IX.co[q.c-1].name)+'</button>').join('')+'</td></tr>').join('')+'</tbody></table>'
